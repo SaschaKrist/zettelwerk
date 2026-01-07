@@ -1,6 +1,9 @@
 import express, { type Request, type Response } from 'express';
+import bodyParser from 'body-parser';
 import shoppingListItemsRouter from './entities/shoppingListItems/routes.ts';
 const app = express();
+
+app.use(bodyParser.json());
 
 app.get('/', (req: Request, res: Response) => {
     res.send('Hello, World!');

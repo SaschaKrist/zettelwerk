@@ -1,10 +1,15 @@
 import { type Request, type Response } from 'express';
+import { type Item } from './types.ts';
 
 import service from './service.ts';
 
-const getItems = async (req: Request, res: Response) => {
+export const getItems = async (_req: Request, res: Response) => {
     const items = await service.getItems();
     res.json(items);
 };
 
-export { getItems };
+export const addItem = async (req: Request, res: Response) => {
+    const newItem: Item = req.body;
+    const addedItem = await service.addItem(newItem);
+    res.status(201).json(addedItem);
+};

@@ -5,4 +5,8 @@ const getItems = async (): Promise<Item[]> => {
     return await model.find().lean<Item[]>().exec();
 };
 
-export default { getItems };
+const addItem = async (newItem: Item): Promise<Item> => {
+    return new model(newItem).save();
+};
+
+export default { getItems, addItem };
