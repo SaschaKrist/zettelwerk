@@ -1,15 +1,33 @@
-'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import axios from 'axios';
+import type { Item } from './../types/Item';
+
 
 const useItems = () => {
-    const [items, setItems] = useState<string[]>(['Item A', 'Item B', 'Item C']);
+    const [items, setItems] = useState<Item[]>([]);
+    const fetchItems = async () => {
+        try {
+            const response = await axios.get('http://localhost:3000/items');
+            const items: Item[] = response.data;
+            setItems(items);
+        } catch (error) {
+            console.error('Error fetching items:', error);
+        }
+    };
 
     useEffect(() => {
-        console.log('sasa:9: Hi');
+        fetchItems();
     }, []);
 
+    const boughtItems = useMemo(() => {
+        return items.filter(item => item.bought);
+    }, [items]);
 
-    return { items, setItems };
+    const unboughtItems = useMemo(() => {
+        return items.filter(item => !item.bought);
+    }, [items]);
+
+    return { items, boughtItems, unboughtItems };
 
 }
 
