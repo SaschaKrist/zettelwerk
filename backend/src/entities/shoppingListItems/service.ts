@@ -21,4 +21,8 @@ const updateItem = async (
         .exec();
 };
 
-export default { getItems, addItem, updateItem };
+const deleteItem = async (itemId: Item['_id']): Promise<void> => {
+    await model.findByIdAndDelete(itemId).exec();
+};
+
+export default { getItems, addItem, updateItem, deleteItem };

@@ -20,3 +20,9 @@ export const updateItem = async (req: Request, res: Response) => {
     const updatedItem = await service.updateItem(itemId, update);
     res.json(updatedItem);
 };
+
+export const deleteItem = async (req: Request, res: Response) => {
+    const itemId: Item['_id'] = req.params.id;
+    await service.deleteItem(itemId);
+    res.status(204).send();
+};
