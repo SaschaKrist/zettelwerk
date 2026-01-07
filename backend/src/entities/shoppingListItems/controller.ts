@@ -13,3 +13,10 @@ export const addItem = async (req: Request, res: Response) => {
     const addedItem = await service.addItem(newItem);
     res.status(201).json(addedItem);
 };
+
+export const updateItem = async (req: Request, res: Response) => {
+    const itemId: Item['_id'] = req.params.id;
+    const update: Partial<Item> = req.body;
+    const updatedItem = await service.updateItem(itemId, update);
+    res.json(updatedItem);
+};

@@ -6,7 +6,19 @@ const getItems = async (): Promise<Item[]> => {
 };
 
 const addItem = async (newItem: Item): Promise<Item> => {
-    return new model(newItem).save();
+    return await new model(newItem).save();
 };
 
-export default { getItems, addItem };
+const updateItem = async (
+    itemId: Item['_id'],
+    updatedData: Partial<Item>,
+): Promise<Item | null> => {
+    return model
+        .findByIdAndUpdate(itemId, updatedData, {
+            new: true,
+        })
+        .lean<Item>()
+        .exec();
+};
+
+export default { getItems, addItem, updateItem };
