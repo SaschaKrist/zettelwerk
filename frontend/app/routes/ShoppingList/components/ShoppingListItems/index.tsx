@@ -31,6 +31,12 @@ const styles = {
         marginRight: -2,
         border: 'solid 2px var(--color-primary)',
     },
+    emptyListMessage: {
+        textAlign: 'center' as const,
+        color: 'var(--color-offwhite)',
+        marginTop: 30,
+        fontSize: '1.3rem'
+    }
 };
 
 const ShoppingListItems = () => {
@@ -92,6 +98,16 @@ const ShoppingListItems = () => {
                     </div>
                 ))}
             </section>
+            {
+                (boughtItems.length === 0 && unboughtItems.length === 0) && (
+                    <section>
+                        <p style={styles.emptyListMessage}>
+                            Add some items to your shopping list!
+                        </p>
+                    </section>
+                )
+            }
+
         </div>
     )
 };
