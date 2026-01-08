@@ -1,6 +1,11 @@
 import app from './server';
 import mongoose from 'mongoose';
 
+if (!process.env.MONGO_DB_URL) {
+    console.error('MONGO_DB_URL is not defined in environment variables');
+    process.exit(1);
+}
+
 mongoose
     .connect(process.env.MONGO_DB_URL as string)
     .then(() => {
@@ -20,11 +25,9 @@ async function cleanup(): Promise<void> {
         process.exit(1);
     }
 }
-
-
-app.listen(process.env.PORT, () => {
-    console.log('Server is running on http://localhost:3000');
-});
+app.listen(process.env.PORT || 3000 , () => {
+        console.log(`Server is running on http://localhost${process.env.PORT ? `:${process.env.PORT}` : ''}`);
+    });
 
 process.on('SIGINT', cleanup);
 process.on('SIGTERM', cleanup);
