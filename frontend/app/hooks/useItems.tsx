@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import axios from 'axios';
-import type { Item } from './../types/Item';
-import { ITEMS_API_URL } from './../constants/api';
+import type { Item } from '@typins/Item';
+import { ITEMS_API_URL } from '@constants/api';
 
 const useItems = () => {
 

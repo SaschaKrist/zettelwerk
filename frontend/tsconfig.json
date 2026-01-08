@@ -15,7 +15,12 @@
     "rootDirs": [".", "./.react-router/types"],
     "baseUrl": ".",
     "paths": {
-      "~/*": ["./app/*"]
+      "~/*": ["./app/*"],
+      "@components/*": ["./app/components/*"],
+      "@hooks/*": ["./app/hooks/*"],
+      "@constants/*": ["./app/constants/*"],
+      "@routes/*": ["./app/routes/*"],
+      "@typins/*": ["./app/types/*"],
     },
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,

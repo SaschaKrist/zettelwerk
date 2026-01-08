@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import useItems from '../../../../hooks/useItems';
-import ListItem from './../../../../components/ListItem';
-import ListItemSeperator from './../../../../components/ListItem/ListItemSeperator';
+import useItems from '@hooks/useItems';
+import ListItem from '@components/ListItem';
+import ListItemSeperator from '@components/ListItem/ListItemSeperator';
 
 const styles = {
     headerRow: {
@@ -47,7 +47,7 @@ const ShoppingListItems = () => {
         <div>
             <section style={styles.headerRow}>
                 <input
-                    type="text"
+                    type='text'
                     style={styles.input}
                     placeholder="Add new item..."
                     onChange={(event) => {

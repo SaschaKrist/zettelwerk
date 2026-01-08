@@ -1,5 +1,5 @@
-import type { Item } from './../../types/Item';
-import Checkbox from '../Checkbox';
+import type { Item } from '@typins/Item';
+import Checkbox from '@components/Checkbox';
 import ListeItemText from './ListItemText';
 import ListeItemButton from './ListItemButton';
 
