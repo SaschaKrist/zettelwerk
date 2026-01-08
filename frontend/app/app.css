@@ -15,12 +15,18 @@
 
 html,
 body {
+    max-width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100%;
     background: linear-gradient(
         to bottom,
         var(--color-background-light),
         var(--color-background-dark)
     );
-    minheight: 100%;
     color: var(--color-white);
 }
 

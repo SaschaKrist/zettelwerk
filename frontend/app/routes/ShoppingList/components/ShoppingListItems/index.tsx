@@ -18,6 +18,7 @@ const style = {
     input: {
         padding: 10,
         fontSize: 16,
+        minWidth: 50
     },
     button: {
         padding: 10,
