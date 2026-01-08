@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import useItems from '../../../../hooks/useItems';
 import ListItem from './../../../../components/ListItem';
+import ListItemSeperator from './../../../../components/ListItem/ListItemSeperator';
 
-const style = {
+const styles = {
     headerRow: {
         display: 'grid',
         gridTemplateColumns: 'auto 100px',
@@ -30,12 +31,6 @@ const style = {
         marginRight: -2,
         border: 'solid 2px var(--color-primary)',
     },
-    seperator: {
-        height: 2,
-        backgroundColor: 'var(--color-offwhite)',
-        marginTop: 20,
-        marginBottom: 20,
-    }
 };
 
 const ShoppingListItems = () => {
@@ -50,17 +45,17 @@ const ShoppingListItems = () => {
 
     return (
         <div>
-            <section style={style.headerRow}>
+            <section style={styles.headerRow}>
                 <input
                     type="text"
-                    style={style.input}
+                    style={styles.input}
                     placeholder="Add new item..."
                     onChange={(event) => {
                         setNewItemName(event.target.value);
                     }}
                     value={newItemName} />
                 <button
-                    style={style.button}
+                    style={styles.button}
                     onClick={() => {
                         addItem(newItemName);
                         setNewItemName('');
@@ -79,7 +74,13 @@ const ShoppingListItems = () => {
                     </div>
                 ))}
             </section>
-            <div style={style.seperator} />
+            <ListItemSeperator
+                show={
+                    boughtItems.length === 0 || unboughtItems.length === 0 ?
+                        false :
+                        true
+                }
+            />
             <section>
                 {boughtItems.map((item,) => (
                     <div key={item._id}>
