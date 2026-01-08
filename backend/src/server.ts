@@ -3,7 +3,7 @@ import bodyParser from 'body-parser';
 import cors from 'cors';
 import helmet from 'helmet';
 
-import shoppingListItemsRouter from './entities/shoppingListItems/routes.ts';
+import shoppingListItemsRouter from './entities/shoppingListItems/routes';
 const app = express();
 
 app.use(bodyParser.json());
@@ -11,7 +11,7 @@ app.use(cors());
 app.use(helmet());
 app.disable('x-powered-by');
 
-app.get('/', (req: Request, res: Response) => {
+app.get('/', (_req: Request, res: Response) => {
     res.send('Hello, World!');
 });
 

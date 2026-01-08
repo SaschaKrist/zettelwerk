@@ -1,5 +1,5 @@
-import model from './model.ts';
-import { type Item } from './types.ts';
+import model from './model';
+import { type Item } from './types';
 
 const getItems = async (): Promise<Item[]> => {
     return await model.find().lean<Item[]>().exec();

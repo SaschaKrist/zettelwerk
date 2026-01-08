@@ -1,5 +1,5 @@
 import mongoose, { Schema } from 'mongoose';
-import { type ItemDocument } from './types.ts';
+import { type ItemDocument } from './types';
 
 const item = new Schema<ItemDocument>({
     name: { type: String, required: true },

@@ -2,5 +2,5 @@
     "watch": ["src"],
     "ingore": ["src/**/*.jest.ts"],
     "ext": "ts",
-    "exec": "ts-node ./src/index.ts"
+    "exec": "node --env-file=.env -r ts-node/register ./src/index.ts"
 }

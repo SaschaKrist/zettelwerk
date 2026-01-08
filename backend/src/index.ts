@@ -1,11 +1,8 @@
-import app from './server.ts';
+import app from './server';
 import mongoose from 'mongoose';
 
-const PORT = 3000;
-const MONGO_DB_URL = 'mongodb://127.0.0.1/zettel';
-
 mongoose
-    .connect(MONGO_DB_URL)
+    .connect(process.env.MONGO_DB_URL as string)
     .then(() => {
         console.log('Connected to MongoDB');
     })
@@ -13,6 +10,25 @@ mongoose
         console.error('Error connecting to MongoDB:', error);
     });
 
-app.listen(PORT, () => {
+async function cleanup(): Promise<void> {
+    try {
+        await mongoose.connection.close();
+        console.log('Mongoose connection closed');
+        process.exit(0);
+    } catch (err) {
+        console.error('Error closing Mongoose connection', err);
+        process.exit(1);
+    }
+}
+
+
+app.listen(process.env.PORT, () => {
     console.log('Server is running on http://localhost:3000');
 });
+
+process.on('SIGINT', cleanup);
+process.on('SIGTERM', cleanup);
+process.on('exit', cleanup);
+
+
+

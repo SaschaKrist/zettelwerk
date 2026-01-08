@@ -4,7 +4,6 @@
   "description": "This is the backend of the zettelwerk shopping list application.",
   "license": "ISC",
   "author": "",
-  "type": "module",
   "main": "index.ts",
   "scripts": {
     "dev": "nodemon",
@@ -13,6 +12,7 @@
     "lint": "eslint 'src/**/*.ts'"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@typescript-eslint/eslint-plugin": "^8.52.0",
     "@typescript-eslint/parser": "^8.52.0",

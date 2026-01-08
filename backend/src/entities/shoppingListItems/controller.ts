@@ -1,6 +1,6 @@
 import { type Request, type Response } from 'express';
-import { type Item } from './types.ts';
-import service from './service.ts';
+import { type Item } from './types';
+import service from './service';
 
 export const getItems = async (_req: Request, res: Response) => {
     try {
