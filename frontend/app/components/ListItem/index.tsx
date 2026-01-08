@@ -1,5 +1,7 @@
-
 import type { Item } from './../../types/Item';
+import Checkbox from '../Checkbox';
+import ListeItemText from './ListItemText';
+import ListeItemButton from './ListItemButton';
 
 const styles = {
     listItem: {
@@ -12,35 +14,19 @@ const styles = {
         borderRadius: 5,
         color: 'white',
     },
-    deleteButton: {
-        border: 'solid 2px var(--color-error)',
-        color: 'var(--color-error)',
-        borderRadius: 5,
-        padding: '5px 10px',
-        cursor: 'pointer',
-    },
-    checkboxWrapper: {
-        display: 'flex',
-    },
-    nameWrapper: {
-        minWidth: 0,
-        overflow: 'hidden',
-        whiteSpace: 'nowrap' as const,
-        textOverflow: 'ellipsis',
-    },
 }
 
-interface ListeItemProps {
+interface ListItemProps {
     checkItem: (id: Item['_id'], bought: Item['bought']) => void;
     deleteItem: (id: Item['_id']) => void;
     item: Item;
 }
 
-const ListeItem = ({
+const ListItem = ({
     checkItem,
     deleteItem,
     item
-}: ListeItemProps) => {
+}: ListItemProps) => {
     return (
         <div style={{
             ...styles.listItem,
@@ -51,27 +37,23 @@ const ListeItem = ({
             }
         }}
         >
-            <div style={styles.checkboxWrapper}>
-                <input type="checkbox" checked={item.bought} onChange={(event) => {
-                    checkItem(item._id, event.target.checked)
+            <Checkbox
+                checked={item.bought}
+                onChange={(checked) => {
+                    checkItem(item._id, checked);
+                }}
+            />
+            <ListeItemText
+                text={item.name}
+                textDecoration={item.bought ? 'line-through' : 'none'}
+            />
+            <ListeItemButton
+                onClick={() => {
+                    deleteItem(item._id)
                 }} />
-            </div>
-            <div style={{
-                ...styles.nameWrapper,
-                ...{
-                    textDecoration: item.bought ? 'line-through' : 'none',
-                }
-            }}>
-                {item.name}
-            </div>
-            <div >
-                <button style={styles.deleteButton} onClick={() => {
-                    deleteItem(item._id);
-                }}>Delete</button>
-            </div>
         </div >
     )
 
 };
 
-export default ListeItem;
+export default ListItem;
