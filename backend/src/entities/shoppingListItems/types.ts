@@ -5,4 +5,4 @@ export interface Item {
     createdAt: Date;
 }
 
-export interface ItemDocument extends Item, Document {}
+export interface ItemDocument extends Item, Document { }

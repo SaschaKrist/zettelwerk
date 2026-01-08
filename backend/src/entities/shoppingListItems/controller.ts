@@ -34,9 +34,9 @@ export const updateItem = async (req: Request, res: Response) => {
 
 export const deleteItem = async (req: Request, res: Response) => {
     try {
-    const itemId: Item['_id'] = req.params.id;
-    await service.deleteItem(itemId);
-    res.status(204).send();
+        const itemId: Item['_id'] = req.params.id;
+        await service.deleteItem(itemId);
+        res.status(204).send();
     } catch (error) {
         res.status(500).json({ message: 'Error deleting item', error });
     }
