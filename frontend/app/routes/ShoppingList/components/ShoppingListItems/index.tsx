@@ -29,6 +29,12 @@ const style = {
         marginBottom: -2,
         marginRight: -2,
         border: 'solid 2px var(--color-primary)',
+    },
+    seperator: {
+        height: 2,
+        backgroundColor: 'var(--color-offwhite)',
+        marginTop: 20,
+        marginBottom: 20,
     }
 };
 
@@ -59,7 +65,7 @@ const ShoppingListItems = () => {
                         addItem(newItemName);
                         setNewItemName('');
                     }}>
-                    Add Item
+                    Add item
                 </button>
             </section>
             <section>
@@ -73,6 +79,7 @@ const ShoppingListItems = () => {
                     </div>
                 ))}
             </section>
+            <div style={style.seperator} />
             <section>
                 {boughtItems.map((item,) => (
                     <div key={item._id}>

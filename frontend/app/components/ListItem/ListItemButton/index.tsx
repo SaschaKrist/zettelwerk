@@ -1,10 +1,11 @@
 const styles = {
     button: {
-        border: 'solid 2px var(--color-error)',
-        color: 'var(--color-error)',
+        border: 'solid 2px var(--color-background-light-grey)', 
+        color: 'var(--color-background-dark-grey)',
         borderRadius: 5,
         padding: '5px 10px',
         cursor: 'pointer',
+        fontSize: '.8rem',
     },
 }
 

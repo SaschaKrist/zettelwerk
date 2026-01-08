@@ -23,7 +23,6 @@ const styles = {
         margin: '20px 0',
         fontSize: 'clamp(2.5rem, 5vw, 4rem)',
         fontFamily: 'serif',
-        transform: 'rotate(-2deg)',
         color: 'var(--color-offwhite)',
         textAlign: 'center' as const,
     }

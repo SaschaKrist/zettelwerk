@@ -13,6 +13,7 @@ const styles = {
         alignItems: 'center',
         borderRadius: 5,
         color: 'white',
+        height: 65,
     },
 }
 
