@@ -7,7 +7,8 @@ export const getItems = async (_req: Request, res: Response) => {
         const items = await service.getItems();
         res.json(items);
     } catch (error) {
-        res.status(500).json({ message: 'Error retrieving items', error });
+        console.error('Error retrieving items:', error);
+        res.status(500).json({ message: 'Error retrieving items' });
     }
 };
 
@@ -17,7 +18,8 @@ export const addItem = async (req: Request, res: Response) => {
         const addedItem = await service.addItem(newItem);
         res.status(201).json(addedItem);
     } catch (error) {
-        res.status(500).json({ message: 'Error adding item', error });
+        console.error('Error adding item:', error);
+        res.status(500).json({ message: 'Error adding item' });
     }
 };
 
@@ -28,7 +30,8 @@ export const updateItem = async (req: Request, res: Response) => {
         const updatedItem = await service.updateItem(itemId, update);
         res.json(updatedItem);
     } catch (error) {
-        res.status(500).json({ message: 'Error updating item', error });
+        console.error('Error updating item:', error);
+        res.status(500).json({ message: 'Error updating item' });
     }
 };
 
@@ -38,6 +41,7 @@ export const deleteItem = async (req: Request, res: Response) => {
         await service.deleteItem(itemId);
         res.status(204).send();
     } catch (error) {
-        res.status(500).json({ message: 'Error deleting item', error });
+        console.error('Error deleting item:', error);
+        res.status(500).json({ message: 'Error deleting item' });
     }
 };

@@ -12,6 +12,12 @@ But this one is specially. It was created to show of my skills in
 
 - Create, Read, Update, Delete (CRUD) operations for shopping list items
 
+## Technologies Used
+
+- Frontend: React, TypeScript, Vite
+- Backend: Node.js, Express, TypeScript
+- Database: MongoDB
+
 ## Prerequisites
 
 - Node.js (24.12)
